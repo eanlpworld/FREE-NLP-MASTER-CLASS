@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free NLP MasterClass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, speaks to one woman directly, in Lebanese Arabic.
+   IDEA: a personal invitation card from EA, one seat being held for her.
+   PICTURE: Jinane's portrait inside a teal arch, with the session details as a ticket.
+   COLOUR and TYPE: EA navy #0E2A4E dominant, teal #0F6E7C support, light teal #3FD1C0 accent; Tajawal + Poppins.
+   LAYOUT: hero (words + portrait), "is this you", what you'll discover, trainer, form, FAQ. One column on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F4F3,#0B1F3A);--card:light-dark(#FFFFFF,#13305A);--ink:light-dark(#0E2A4E,#F2F6FA);
+--soft:light-dark(#4A5568,#C3D0DE);--teal:light-dark(#0F6E7C,#3FD1C0);--accent:#3FD1C0;--navy:#0E2A4E;--line:light-dark(#DCE0E5,#24497A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.lat{font-family:Poppins,sans-serif;direction:ltr;unicode-bidi:isolate}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{background:#fff;border-radius:12px;padding:8px 12px;display:inline-flex}
+.logo img{height:46px;width:auto;display:block}
+.free{background:var(--accent);color:var(--navy);font-weight:800;border-radius:999px;padding:8px 18px;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(40px,6vw,72px)}
+.eyebrow{color:var(--teal);font-weight:700;font-size:17px;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800;line-height:1.15}
+.hero p.sub{font-size:clamp(18px,2vw,21px);color:var(--soft);margin:18px 0 26px;max-width:34em}
+.ticket{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.ticket span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:800 19px Tajawal,sans-serif;text-decoration:none;cursor:pointer}
+:root[data-theme=dark] .btn,.btn.alt{background:var(--accent);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--accent);color:var(--navy)}}
+.btn:focus-visible,input:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.note{font-size:15px;color:var(--soft);margin-top:12px}
+.portrait{position:relative;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#EEF0F2;box-shadow:0 30px 60px -30px rgba(14,42,78,.45);outline:6px solid var(--card)}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.portrait .tag{position:absolute;bottom:16px;right:16px;left:16px;background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px}
+.tag b{display:block;font-size:19px}.tag small{color:var(--soft);font-size:14px}
+.you{background:var(--navy);color:#fff}
+.you h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.you .item{background:#173A63;border-radius:18px;padding:22px 24px;font-size:19px;font-weight:700}
+.you .item small{display:block;font-weight:400;font-size:16px;color:#C3D0DE;margin-top:6px}
+.disc .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start}
+.disc .num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.disc .item b{font-size:19px;display:block}.disc .item span{color:var(--soft);font-size:16px}
+.trainer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.trainer img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:top}
+.trainer h3{font-size:26px;font-weight:800}.trainer p{margin:6px 0 0;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.stats b{display:block;font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--teal)}
+.stats span{color:var(--soft);font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.gallery img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+.gallery img.wide{grid-column:span 2;aspect-ratio:auto}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery img{border-radius:14px}.gallery img.wide{aspect-ratio:8/5;height:auto}}
+.proof .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.quote blockquote{margin:0;font-size:18px;font-weight:500}
+.quote blockquote::before{content:"«";color:var(--accent);font-size:34px;line-height:0;vertical-align:-10px;margin-left:4px}
+.quote blockquote[dir=ltr]{text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:400;line-height:1.6}
+.quote blockquote[dir=ltr]::before{content:"“";margin:0 4px 0 0}
+.quote figcaption{color:var(--teal);font-weight:700;font-size:15px}
+@media(max-width:760px){.proof .grid{grid-template-columns:1fr}}
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px);max-width:640px;margin:0 auto;box-shadow:0 24px 60px -30px rgba(14,42,78,.35)}
+.formcard h2{text-align:center}.formcard .lead{text-align:center;color:var(--soft);margin:10px 0 24px}
+label.f{display:block;font-weight:700;margin:18px 0 8px}
+input[type=text],input[type=tel]{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:500 17px Tajawal,sans-serif;padding:0 16px}
+input[type=tel]{direction:ltr;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;background:var(--bg)}
+.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.err{color:#C0392B;font-size:15px;min-height:22px;margin-top:6px}
+.submit{width:100%;margin-top:22px}
+.done{display:none;text-align:center}
+.done.on{display:block}.form.off{display:none}
+.done .check{width:72px;height:72px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 16px}
+.done h3{font-size:28px;font-weight:800}.done p{color:var(--soft)}
+.wa{background:#1F8F55 !important;color:#fff !important;width:100%;margin-top:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;text-align:center}
+.sticky{display:none}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr}.portrait{order:-1;max-width:340px;width:100%;margin:0 auto}
+.grid{grid-template-columns:1fr}
+.trainer{grid-template-columns:1fr;text-align:center}.trainer img{margin:0 auto}
+.sticky{display:block;position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:5}
+.sticky .btn{width:100%}
+body{padding-bottom:84px}}
+@media(prefers-reduced-motion:no-preference){.portrait img{animation:rise .9s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(18px)}}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+<span class="logo"><img src="https://lh3.googleusercontent.com/d/1kYN3_TAsmI_zgcS_mJDu0zsx39Un7OW1=w1200" alt="EA Empowering Academy"></span>
+<span class="free">مجاناً</span>
+</header>
+
+<section class="hero">
+<div>
+<div class="eyebrow"><span class="lat">Free NLP MasterClass</span> · مع جنان مرعب</div>
+<h1>تخيّلي تكتشفي إنّك مش متل ما مفكّرة حالِك</h1>
+<p class="sub">ساعة وحدة بتفهمي فيها كيف تشكّلت شخصيتك، ليش بتفكّري هيك، وكيف تهدّي راسك لمّا ما بيسكت.</p>
+<div class="ticket">
+<span>الثلاثاء ٨ كانون الأول</span>
+<span>٨:٣٠ مساءً · بتوقيت بيروت</span>
+<span>أونلاين · ٦٠–٩٠ دقيقة</span>
+</div>
+<a class="btn" href="#register" data-go="register">احجزي مقعدك مجاناً</a>
+<div class="note">المقاعد محدودة. التسجيل بياخد أقل من دقيقة.</div>
+</div>
+<div class="portrait">
+<img src="https://lh3.googleusercontent.com/d/1QHS_2xUBbHmokItcCqtDQwu9wJFAVtSc=w1200" alt="جنان مرعب">
+<div class="tag"><b>جنان مرعب</b><small>مدرّبة وكوتش دولية معتمدة بالـ <span class="lat">NLP</span></small></div>
+</div>
+</section>
+</div>
+
+<section class="band you">
+<div class="wrap">
+<h2>إذا هيدي إنتِ… هالماستر كلاس إلك</h2>
+<div class="grid">
+<div class="item">راسك ما بيسكت<small>بتعيدي الموقف ألف مرّة… حتى بعد ما يخلص.</small></div>
+<div class="item">بتعرفي شو بدّن الكل… إلا إنتِ<small>وصار صعب تجاوبي: «أنا شو بدّي؟»</small></div>
+<div class="item">بتاخدي قرار… وبترجعي تشكّي فيه<small>وبتسألي حالك: ليش دايماً هيك؟</small></div>
+<div class="item">حاسّة إنّك قادرة على أكتر<small>بس مش عارفة شو عم يوقّفك.</small></div>
+</div>
+</div>
+</section>
+
+<section class="band disc">
+<div class="wrap">
+<h2>شو رح تكتشفي بهالساعة</h2>
+<div class="grid">
+<div class="item"><span class="num">١</span><div><b>كيف تشكّلت شخصيتك</b><span>وليش بتتصرّفي بطريقة معيّنة بمواقف معيّنة.</span></div></div>
+<div class="item"><span class="num">٢</span><div><b>مين المسؤول عن أفكارك وقراراتك</b><span>الأفكار اللي عم توجّهك بدون ما تنتبهي.</span></div></div>
+<div class="item"><span class="num">٣</span><div><b>الإمكانيات اللي بعدِك ما اكتشفتيها بحالك</b><span>ولحظة الـ «آها»… لمّا كل شي بيصير واضح.</span></div></div>
+<div class="item"><span class="num">٤</span><div><b>تقنية <span class="lat">NLP</span> لتهدّي الـ <span class="lat">Overthinking</span> بدقائق</b><span>بتجرّبيها معنا، وبتطبّقيها من بكرا.</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band proof" style="padding-top:0">
+<div class="wrap">
+<h2>قبلك… هنّي جرّبوا</h2>
+<div class="stats">
+<div><b class="lat">1,700+</b><span>شخص تدرّبوا معنا</span></div>
+<div><b>٨ سنين</b><span>خبرة بلبنان والخليج</span></div>
+<div><b>٤</b><span>اعتمادات دولية</span></div>
+</div>
+<div class="gallery">
+<img class="wide" src="https://lh3.googleusercontent.com/d/1v4I4SLGue2mRG0gVL2aeI9ES7-admuMt=w1200" alt="خرّيجات NLP Diploma مع جنان وشهاداتهن" loading="lazy">
+<img src="https://lh3.googleusercontent.com/d/1H9vSdgRlB0h-GNCvIaQe78-F0ZtmfW9l=w1200" alt="خرّيجات برنامج NLP مع شهاداتهن" loading="lazy">
+<img src="https://lh3.googleusercontent.com/d/1hwUKX3Whj0Adr2FNHrjjwAEYVXam0Lxx=w1200" alt="دفعة خرّيجين مع شهاداتهن" loading="lazy">
+<img src="https://lh3.googleusercontent.com/d/1M5Bms6wHn-J-dOucKx19Kr3jJIGoEJM7=w1200" alt="خرّيجات NLP Coach مع جنان" loading="lazy">
+<img src="https://lh3.googleusercontent.com/d/1oEv4Q_o37m3mzi4F76zoC1sboIAMHMaO=w1200" alt="دفعة NLP Diploma بدبي" loading="lazy">
+<img src="https://lh3.googleusercontent.com/d/1_RaoudCFbkOV-Rqrw91YsjXU6WC1EgA2=w1200" alt="خرّيجات مع شهاداتهن" loading="lazy">
+<img src="https://lh3.googleusercontent.com/d/1u4C8NjadrU98v2bQecs_PzjF4CsVmFtW=w1200" alt="لحظة من جلسة تدريب" loading="lazy">
+</div>
+<p class="note" style="text-align:center">من دفعاتنا بلبنان ودبي</p>
+<div class="grid">
+<figure class="quote"><blockquote lang="en" dir="ltr">EANLP is not just an institute. It's truly a family. Jinan, you're not just a coach… you're more like a sister who genuinely sees us, supports us, &amp; leads us with a full heart into a whole new journey.</blockquote><figcaption>مشتركة · برنامج <span class="lat">NLP &amp; EQ</span></figcaption></figure>
+<figure class="quote"><blockquote lang="en" dir="ltr">Jinane's sessions were truly lively and engaging… The practice methods and role-plays made the learning experience real and actionable, not just theoretical. It really made a difference.</blockquote><figcaption>مشتركة · برنامج <span class="lat">NLP &amp; EQ</span></figcaption></figure>
+<figure class="quote"><blockquote lang="fr" dir="ltr">La formation en PNL a été une expérience particulièrement enrichissante, tant sur le plan professionnel que personnel… des outils concrets pour mieux communiquer et comprendre les autres.</blockquote><figcaption>مشتركة · برنامج <span class="lat">NLP &amp; EQ</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<div class="trainer">
+<img src="https://lh3.googleusercontent.com/d/1H23qtBWf00t-uK3PdEfrglOkh93P-g4M=w1200" alt="">
+<div>
+<h3>جنان مرعب</h3>
+<p>مدرّبة وكوتش دولية معتمدة بالبرمجة اللغوية العصبية (<span class="lat">NLP</span>) مع <span class="lat">EA Empowering Academy</span>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="register" style="padding-top:0">
+<div class="wrap">
+<div class="formcard">
+<form class="form" id="f" novalidate>
+<h2>احجزي مقعدك مجاناً</h2>
+<p class="lead">عبّي الخانات، وبيوصلك رابط الماستر كلاس على واتساب.</p>
+
+<label class="f" for="name">الاسم</label>
+<input type="text" id="name" autocomplete="name" placeholder="اسمك الكامل">
+
+<label class="f" for="phone">رقم الواتساب</label>
+<input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+961 70 000 000">
+
+<div class="f" style="font-weight:700;margin:18px 0 8px">منطقتك</div>
+<div class="chips" role="radiogroup" aria-label="منطقتك">
+<label class="chip"><input type="radio" name="region" value="الشمال"><span>الشمال</span></label>
+<label class="chip"><input type="radio" name="region" value="بيروت"><span>بيروت</span></label>
+<label class="chip"><input type="radio" name="region" value="الجنوب"><span>الجنوب</span></label>
+<label class="chip"><input type="radio" name="region" value="البقاع / جبل لبنان"><span>البقاع / جبل لبنان</span></label>
+<label class="chip"><input type="radio" name="region" value="خارج لبنان"><span>خارج لبنان</span></label>
+</div>
+
+<div class="f" style="font-weight:700;margin:18px 0 8px">شو أكتر شي بدّك تستفيدي منه؟</div>
+<div class="chips" role="radiogroup" aria-label="شو بدّك تستفيدي">
+<label class="chip"><input type="radio" name="goal" value="أوقف الـ Overthinking"><span>أوقف الـ <span class="lat">Overthinking</span></span></label>
+<label class="chip"><input type="radio" name="goal" value="أفهم شخصيتي"><span>أفهم شخصيتي</span></label>
+<label class="chip"><input type="radio" name="goal" value="قرارات أوضح"><span>قرارات أوضح</span></label>
+<label class="chip"><input type="radio" name="goal" value="علاقات أهدى"><span>علاقات أهدى</span></label>
+</div>
+
+<div class="err" id="err" role="alert"></div>
+<button class="btn submit" type="submit" id="sb">احجزي مقعدي</button>
+<p class="note" style="text-align:center">معلوماتك محفوظة عنّا فقط، وما منشاركها مع حدا.</p>
+</form>
+
+<div class="done" id="done" aria-live="polite">
+<div class="check"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0E2A4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+<h3>تم تسجيلك، <span id="dn"></span> ✅</h3>
+<p>مقعدك محجوز. رح يوصلك رابط الماستر كلاس على واتساب يوم الثلاثاء ٨ كانون الأول قبل ١٠ دقايق.</p>
+<p>لتوصلك التذكيرات، أكّدي على واتساب كمان:</p>
+<a class="btn wa" id="wa" href="https://wa.me/96171758558" target="_blank" rel="noopener">أكّدي مقعدي على واتساب</a>
+<p class="note">احفظي رقمنا: <span class="lat">+961 71 758 558</span></p>
+</div>
+</div>
+
+<details><summary>فعلاً مجاني؟</summary><p>إيه، الماستر كلاس مجاني بالكامل.</p></details>
+<details><summary>شو بحتاج لأحضر؟</summary><p>موبايل أو لابتوب، إنترنت، ومحل هادي لساعة.</p></details>
+<details><summary>إيمتى بيوصلني الرابط؟</summary><p>على واتساب، يوم الماستر كلاس، قبل ١٠ دقايق من البداية.</p></details>
+</div>
+</section>
+
+<footer class="wrap"><span class="lat">EA Empowering Academy</span> · لبنان · دبي · السعودية</footer>
+
+<div class="sticky"><a class="btn" href="#register" data-go="register">احجزي مقعدك مجاناً</a></div>
+
+<script>
+{
+const f=document.getElementById('f'),err=document.getElementById('err'),sb=document.getElementById('sb');
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'});}));
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const region=(f.querySelector('input[name=region]:checked')||{}).value||'';
+  const goal=(f.querySelector('input[name=goal]:checked')||{}).value||'';
+  const digits=phone.replace(/[^\d]/g,'');
+  if(name.length<2){err.textContent='اكتبي اسمك لو سمحتِ';return;}
+  if(digits.length<7){err.textContent='اكتبي رقم الواتساب كامل';return;}
+  if(!region){err.textContent='اختاري منطقتك';return;}
+  err.textContent='';sb.disabled=true;sb.textContent='عم نحجزلك…';
+  const done=()=>{
+    const msg='مرحبا، سجّلت بالـ Free NLP MasterClass (الثلاثاء ٨ كانون الأول)\n'+'الاسم: '+name+'\nالمنطقة: '+region;
+    document.getElementById('wa').href='https://wa.me/96171758558?text='+encodeURIComponent(msg);
+    document.getElementById('dn').textContent=name.split(' ')[0];
+    f.classList.add('off');document.getElementById('done').classList.add('on');
+    document.getElementById('register').scrollIntoView({behavior:'smooth'});
+  };
+  fetch('https://script.google.com/macros/s/AKfycbyvpXxeJ3R0H8IQcmigjVwz-6vQQ1Ryl85ReHxN8WUotdDLdQ80Ls1lYtWxx6hubCQH/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({name:name,phone:phone,region:region,goal:goal})})
+    .then(done)
+    .catch(()=>{sb.disabled=false;sb.textContent='احجزي مقعدي';err.textContent='صار خطأ، جرّبي مرّة تانية أو ابعتيلنا على واتساب +961 71 758 558';});
+});
+}
+</script>
+</body>
+</html>
